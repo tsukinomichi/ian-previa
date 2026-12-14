@@ -1,0 +1,161 @@
+/* Tema caatinga: areia e barro no fundo, terracota nos botões e o verde-azulado escuro da marca IAN
+   nas faixas escuras (como o mandacaru). Zilla Slab nos títulos (o traço da impressão do cordel), Figtree no texto. */
+:root {
+  --p-bg: #f6efe3; --p-surface: #ecdcc2; --p-ink: #2b1d14; --p-muted: #6b5544;
+  --p-accent: #a8471d; --p-accent-ink: #fbf6ee; --p-action: #a8471d; --p-action-ink: #fbf6ee;
+  --p-inv-bg: #143f3c; --p-inv-surface: #1d4d49; --p-inv-ink: #f6efe3; --p-inv-muted: #bccbc4;
+  --p-inv-accent: #f2b27a; --p-inv-accent-ink: #143f3c; --p-inv-action: #f6efe3; --p-inv-action-ink: #143f3c;
+  --font-display: "Zilla Slab", Rockwell, Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+}
+/* CSS próprio do site IAN, por cima do kit (system.css, layout.css). */
+.nav__logo img{height:36px;width:auto}
+.hero .ly-float{width:320px;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+.hero .ly-float img{display:block;width:100%;height:auto;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 10px rgb(0 0 0 / .35))}
+.hero__text .rows{margin-top:var(--s-5)}
+.pix{display:grid;gap:var(--s-3);padding:var(--s-5);border-radius:var(--r-lg);background:var(--bg);border:1px solid var(--line)}
+.pix__key{font:500 var(--t-h3)/1.2 var(--font-display);font-variant-numeric:tabular-nums}
+.pix__status{min-height:1.5em}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:var(--r-lg);overflow:hidden}
+.wall img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.contato-canais .rows__value{white-space:normal;min-width:0}
+.contato-canais a{overflow-wrap:anywhere}
+@media(max-width:1023px){.wall{grid-template-columns:1fr 1fr}}
+@media(max-width:639px){.hero .ly-float{width:220px}}
+@media(max-width:639px){.hero--split .hero__media{min-height:160px}}
+@media(max-width:639px){.hero--split .hero__media{min-height:160px}}
+@media(max-width:639px){.wall img{aspect-ratio:4/5}}
+/* telas muito estreitas: o nome some ao lado do símbolo, para caber o menu */
+@media(max-width:359px){.nav__name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#projetos{--hm:2}}
+/* história parada (movimento reduzido ou tela baixa): três colunas numa tela só */
+@media(min-width:1024px){
+main > [data-moment="pinned-chapters"][data-moment].is-static:not(.is-live){height:100svh;min-height:0}
+main > [data-moment="pinned-chapters"][data-moment].is-static:not(.is-live) > .mo-pc__grid{height:100%;grid-template-rows:minmax(0,1fr);align-items:stretch}
+main > [data-moment="pinned-chapters"][data-moment].is-static:not(.is-live) .mo-pc__text{height:auto;grid-template-rows:auto minmax(0,1fr)}
+main > [data-moment="pinned-chapters"][data-moment].is-static:not(.is-live) .mo-pc__steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter);min-height:0}
+main > [data-moment="pinned-chapters"][data-moment].is-static:not(.is-live) .mo-pc__step{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-items:start;min-height:0}
+main > [data-moment="pinned-chapters"][data-moment].is-static:not(.is-live) .mo-pc__step .mo-pc__visual{grid-column:1;grid-row:3;height:100%;min-height:0}
+main > [data-moment="pinned-chapters"][data-moment].is-static:not(.is-live) .mo-pc__visual>img{height:100%;max-height:none;aspect-ratio:auto}
+}
+/* a foto que se revela preenche a altura da seção Missão, ao lado do texto */
+@media(min-width:1024px){
+#missao > .wrap{grid-template-rows:minmax(0,1fr)}
+#missao .develop{align-self:stretch;min-height:0}
+#missao .develop img{width:100%;height:100%;object-fit:cover}
+}
+/* faixa do sertão na página inicial: a foto inteira, um véu escuro embaixo e a frase da marca */
+.raizes::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(to top,rgb(20 63 60 / .92),rgb(20 63 60 / .55) 45%,rgb(20 63 60 / .1) 80%)}
+.raizes > .wrap{z-index:1;justify-content:flex-end}
+.raizes__text{max-width:880px}
+.raizes .hero__kicker{color:var(--p-inv-accent)}
+.footer__credit{flex-basis:100%;font-size:var(--t-small,13px);color:var(--muted)}
+/* no celular a foto do sertão começa um pouco abaixo, para separar do topo como as outras seções */
+@media(max-width:639px){main>section.raizes>picture.layer,main>section.raizes::after{top:96px;height:auto;bottom:0}}
+
+/* ===== Preenchimento: regras de espaço do tema =====
+   Escala única: 8 · 16 · 24 · 32 · 48 (tokens --s-2 a --s-7). Blocos que fecham uma coluna
+   descem até a base dela (margin-top:auto), alinhados à foto ao lado; nada se sobrepõe. */
+
+/* sobretítulo das seções: o mesmo ponto terracota do topo */
+.eyebrow{margin:0 0 var(--s-4);color:var(--muted)}
+.ground-inverse .eyebrow{color:var(--p-inv-accent)}
+.ground-inverse .eyebrow .dot{background:var(--p-inv-accent)}
+
+/* faixa de números no pé do hero (desktop): base alinhada com a foto */
+.facts{display:none}
+@media(min-width:1024px){
+  .hero--split .hero__text{align-self:stretch;display:flex;flex-direction:column}
+  .hero__text > .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:auto;padding-top:var(--s-5);border-top:1px solid var(--line)}
+  .facts > div{display:flex;flex-direction:column-reverse;gap:var(--s-1);padding-right:var(--s-4)}
+  .facts > div + div{padding-left:var(--s-5);border-left:1px solid var(--line)}
+  .facts dd{margin:0;font:400 var(--t-h2)/1 var(--font-display);letter-spacing:var(--display-tracking);color:var(--accent);font-variant-numeric:tabular-nums}
+  .facts dt{font-size:14px;color:var(--muted)}
+}
+
+/* Missão: texto em coluna cheia, selos de certificação na base */
+.selos{display:grid;gap:var(--s-3);padding-top:var(--s-5);border-top:1px solid var(--line)}
+.selos__titulo{font-size:14px;font-weight:600;color:var(--ink)}
+.selos__lista{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0;padding:0;list-style:none}
+.selos__lista li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--p-surface);font-size:13px;line-height:1.3;color:var(--ink)}
+@media(min-width:1024px){
+  #missao .span-5{align-self:stretch;display:flex;flex-direction:column}
+  #missao .selos{margin-top:auto}
+  #projetos .span-5{align-self:stretch;display:flex;flex-direction:column}
+  #projetos .span-5 > .rows{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  #projetos .span-5 > .rows > li{padding-block:var(--s-4)}
+}
+
+/* galeria: mosaico que ocupa a tela toda abaixo do título */
+.wall{gap:var(--s-2);border-radius:0;overflow:visible}
+.wall img{border-radius:var(--r-md)}
+@media(min-width:1024px){
+  #galeria > .wrap{display:flex;flex-direction:column}
+  #galeria .wall{flex:1 1 0;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
+  #galeria .wall img{height:100%;aspect-ratio:auto}
+}
+.selos__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4)}
+.stack-4 > .eyebrow + h2, .mo-pc__text > .eyebrow + h2{margin-top:0}
+.mo-pc__text > .eyebrow{margin-bottom:calc(var(--s-4) - var(--s-6))}
+.section-head .eyebrow{margin:0}
+/* celular: sobretítulos saem (economizam a altura que a foto precisa) e a história ocupa duas telas
+   inteiras, com os três capítulos distribuídos, sem a próxima seção aparecendo embaixo */
+@media(max-width:639px){
+  main > section .eyebrow{display:none}
+  main > section.section[data-moment="pinned-chapters"][data-moment]:not(.is-live){min-height:calc(2 * 100lvh)}
+  main > [data-moment="pinned-chapters"][data-moment]:not(.is-live) > .mo-pc__grid{height:100%;align-content:stretch}
+  main > [data-moment="pinned-chapters"][data-moment]:not(.is-live) .mo-pc__text{height:100%;grid-template-rows:auto 1fr}
+  main > [data-moment="pinned-chapters"][data-moment]:not(.is-live) .mo-pc__steps{align-content:space-between}
+}
+@media(max-width:639px){
+  main > section.section[data-moment="pinned-chapters"][data-moment]:not(.is-live) .mo-pc__visual > img{aspect-ratio:1/1;max-height:none}
+}
+/* hover do botão principal escurece (clarear a terracota tirava o contraste do texto: 4,1:1) */
+html:not([data-motion="off"]) .btn--primary:hover{background:color-mix(in oklab, var(--action) 86%, #000)}
+/* tablet e notebook pequeno: a grade de uma seção nunca encolhe abaixo do próprio conteúdo
+   (antes a lista de projetos passava por cima do rodapé); a seção cresce em vez de vazar */
+@media(min-width:640px) and (max-width:1279px){main > section > .wrap > .fill{flex:1 0 auto}}
+
+/* figurinhas da caatinga (decorativas) */
+.raizes > .wrap{position:relative}
+.figs{position:absolute;right:0;bottom:0;display:none;gap:14px;align-items:flex-end}
+.figs span{transform:rotate(var(--r))}
+.figs svg{height:110px;width:auto;display:block;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 8px rgb(0 0 0 / .3))}
+@media(min-width:1440px){.figs{display:flex}.raizes__text{max-width:760px}}
+
+/* fundo: arte do sertão em tom sobre tom, fixa atrás de tudo */
+body{background-image:url(../img/sertao-fundo.svg);background-size:720px 720px;background-attachment:fixed}
+@media(max-width:639px){body{background-image:linear-gradient(rgb(246 239 227 / .55),rgb(246 239 227 / .55)),url(../img/sertao-fundo.svg);background-size:auto,520px 520px}}
+
+/* cards à frente da arte: superfície clara, canto redondo e sombra em camadas */
+main > section:not(.hero) :is(.rows, .pix, .facts){background:color-mix(in oklab,var(--p-bg) 55%,#fff);border-radius:20px;padding:20px 24px;box-shadow:0 1px 0 rgb(255 255 255 / .7) inset,0 14px 32px -10px rgb(43 29 20 / .3),0 2px 6px rgb(43 29 20 / .12)}
+main > section.ground-inverse :is(.rows, .pix, .facts){background:var(--p-inv-surface);box-shadow:0 14px 32px -10px rgb(0 0 0 / .5),0 2px 6px rgb(0 0 0 / .25)}
+@media(max-width:639px){main > section :is(.rows, .pix, .facts){padding:16px}}
+
+/* celular: contatos empilhados (nome em cima, valor inteiro embaixo), selos legíveis, sem linha sobrando no fim do card */
+main > section .rows > li:last-child{border-bottom:0;padding-bottom:0}
+@media(max-width:639px){
+  .contato-canais > li{grid-template-columns:1fr}
+  .contato-canais .rows__value{grid-column:1;grid-row:auto;text-align:left;max-width:none;white-space:normal;overflow-wrap:anywhere}
+  .selos__lista li{font-size:14px}
+}
+
+/* contato: cada canal é um botão que abre direto o app (WhatsApp, Instagram, e-mail) */
+.rows__sub{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.contato-canais .rows__value{white-space:nowrap}
+.contato-canais > li{align-items:center}
+@media(max-width:639px){.contato-canais .btn{width:100%}}
+
+/* celular pequeno (320x640): fotos mais baixas e linhas mais justas, para a seção caber em duas telas */
+@media(max-width:380px) and (max-height:700px){
+  main > section.section[data-moment="pinned-chapters"][data-moment]:not(.is-live) .mo-pc__visual > img{aspect-ratio:16/10}
+  main > section .rows > li{padding-block:var(--s-2);gap:2px var(--s-3)}
+  main > section :is(.rows,.pix,.facts){padding:8px 14px}
+  #missao{min-height:200svh}
+  #projetos,#como{padding-block:20px}
+  #como .rows .rows__name{font-size:15px}
+  #projetos .rows > li{padding-block:5px}
+  #projetos .stack-4{gap:var(--s-3)}
+}
