@@ -55,3 +55,14 @@
 .docs article a:first-child{background:#006965;color:white;text-decoration:none;border-radius:8px;padding-inline:18px}
 .docs [id]{scroll-margin-top:110px}
 .docs #cmas p{color:#904016}
+
+.hero .hero__media img.mosaico-ian{object-fit:contain;background:white}
+.programa,.programa article{scroll-margin-top:90px}
+.cozinha-ian{align-items:center;margin-bottom:clamp(52px,8vw,112px)}
+.cozinha-ian>a img{width:100%;max-height:680px;object-fit:contain}
+.cozinha-ian .marca-cozinha{width:165px;height:auto;margin:0 0 20px -20px}
+.cozinha-ian ul{list-style:disc;padding-left:22px;line-height:1.6}
+.vitrine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:50px 32px;margin-top:40px}
+.vitrine article{display:flex;flex-direction:column;border-top:1px solid #c7dcd8;padding-top:16px}
+.vitrine img{width:100%;height:clamp(230px,22vw,360px);object-fit:contain;margin-bottom:20px}
+.vitrine article>a:last-child{margin-top:auto;padding-block:10px}
