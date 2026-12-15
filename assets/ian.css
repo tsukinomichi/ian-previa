@@ -25,3 +25,8 @@
 .course small{color:#ffaf52}
 .course .btn{background:#ffad49;color:#092b50}
 @media(max-width:800px){.ian-grid{grid-template-columns:1fr}.ian-block .btn{white-space:normal;height:auto;min-height:48px}}
+
+.memoria .casas{margin:3rem 0;padding:clamp(20px,4vw,56px);background:#edf7f5;border-left:5px solid #e58129;scroll-margin-top:100px}
+.memoria dl div{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #aac9c4;padding:12px 0}
+.memoria dd{color:#006965;font-weight:600;margin:0}
+.memoria .missao{max-width:65ch;margin:auto}
