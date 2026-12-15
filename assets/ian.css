@@ -1,0 +1,27 @@
+@media(min-width:1024px){
+.nav.nav--split .nav__bar{display:flex;gap:1vw}
+.nav.nav--split .nav__logo{order:-1;font-size:20px}
+.nav.nav--split .nav__links{justify-content:center}
+.nav.nav--split .nav__link{padding-inline:clamp(5px,.75vw,16px);font-size:clamp(14px,1.1vw,17px);white-space:nowrap}
+}
+@media(min-width:1024px) and (max-width:1170px){.nav .nav__name{display:none}}
+.ian-block{padding:clamp(42px,6vw,96px) 0;background:#fff;color:#132f44;scroll-margin-top:90px}
+.ian-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,84px)}
+.ian-block h1,.ian-block h2,.ian-block h3{font-family:"Zilla Slab",serif;line-height:1.06;color:inherit;margin:0;font-weight:600;letter-spacing:-.025em}
+.ian-block h1{font-size:clamp(36px,5vw,76px)}
+.ian-block h2{font-size:clamp(30px,3.3vw,54px)}
+.ian-block h3{font-size:clamp(25px,2vw,34px)}
+.ian-block p{font-size:clamp(17px,1.3vw,21px);line-height:1.55;margin:16px 0;max-width:59ch}
+.ian-block small{display:block;color:#006965;text-transform:uppercase;font-size:13px;font-weight:600;letter-spacing:.09em;margin-bottom:15px}
+.ian-block a:not(.btn){text-decoration:underline;color:#006965}
+.ian-block .btn{margin-top:8px}
+.join{background:#edf7f5}
+.intro{background:#f8f5ed}
+.intro .ian-grid{align-items:center}
+.intro img{width:100%;height:auto;border-radius:12px}
+.services{margin-top:40px;row-gap:28px}
+.services article{border-top:2px solid #ee892b;padding-top:24px}
+.course{background:#082d59;color:white}
+.course small{color:#ffaf52}
+.course .btn{background:#ffad49;color:#092b50}
+@media(max-width:800px){.ian-grid{grid-template-columns:1fr}.ian-block .btn{white-space:normal;height:auto;min-height:48px}}
