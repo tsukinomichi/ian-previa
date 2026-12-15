@@ -86,8 +86,8 @@
 @keyframes desfile{to{transform:translateX(-50%)}}
 
 .catalogo{background:#f7f5ef}
-.grade-ian{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin:36px 0}
-.ian-projeto{display:flex;flex-direction:column;position:relative;background:white;border-radius:20px;overflow:hidden;border:1px solid #dedfd7;box-shadow:0 5px 18px #213a3210;scroll-margin-top:100px}
+.grade-ian{display:grid;grid-auto-rows:1fr;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin:36px 0}
+.ian-projeto{display:flex;flex-direction:column;position:relative;background:white;border-radius:20px;overflow:hidden;border:1px solid #dedfd7;min-width:0;box-shadow:0 3px 7px #123c3812,0 12px 28px -8px #123c3838;scroll-margin-top:100px}
 .ian-projeto .arte{height:clamp(208px,20vw,300px);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid #e7ece8}
 .ian-projeto .arte img{width:100%;height:100%;object-fit:contain;min-height:0}
 .ian-projeto .arte{grid-template-rows:100%}
@@ -97,7 +97,7 @@
 .ian-projeto .texto p{font-size:17px;margin:12px 0 24px}
 .catalogo .ian-projeto a{margin-top:auto;font-weight:600;text-decoration:none}
 .ian-projeto a:after{content:"";position:absolute;inset:0}
-.ian-projeto:is(:hover,:focus-within){border-color:#00776c;box-shadow:0 8px 24px #123c3820}
+.ian-projeto:is(:hover,:focus-within){border-color:#00776c;box-shadow:0 5px 10px #123c381a,0 16px 34px -8px #123c384a}
 .ian-projeto .arte svg{height:60%;width:60%}
 #saude .arte{background:#def3ec;color:#006960}
 #avental .arte{background:#ffead2;color:#a44316}
@@ -110,3 +110,7 @@
 #parceiros .rede-janela::-webkit-scrollbar{display:none}
 #parceiros .rede-head :is(h2,button){color:#15443f!important;-webkit-text-fill-color:#15443f}
 #parceiros .rede-trilho img{filter:contrast(1.075)}
+
+.ian-projeto .arte{flex:none}
+.ian-projeto .texto h3{min-height:2.12em;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){.ian-projeto{transition:box-shadow .2s,border-color .2s}}
