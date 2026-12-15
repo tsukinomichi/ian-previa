@@ -44,3 +44,14 @@
 .placar-nav button:hover,.placar-nav button:focus-visible{color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){.placar .facts:not([hidden]) dd{animation:virar .45s ease-out}}
 @keyframes virar{from{opacity:0;transform:perspective(450px) rotateX(-25deg) translateY(6px)}to{opacity:1;transform:none}}
+
+.docs .wrap{max-width:1000px}
+.docs h2{font-size:clamp(27px,3vw,38px);margin:2em 0 .6em;color:#006965}
+.docs h3{font-size:24px}
+.docs article{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #bfd3cf;padding:22px 0}
+.docs article>div:first-child{flex:1 1 440px}
+.docs article p{margin:6px 0 0;font-size:16px}
+.docs article a{display:inline-block;padding:10px;font-weight:600}
+.docs article a:first-child{background:#006965;color:white;text-decoration:none;border-radius:8px;padding-inline:18px}
+.docs [id]{scroll-margin-top:110px}
+.docs #cmas p{color:#904016}
