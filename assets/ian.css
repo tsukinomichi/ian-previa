@@ -114,3 +114,13 @@
 .ian-projeto .arte{flex:none}
 .ian-projeto .texto h3{min-height:2.12em;text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){.ian-projeto{transition:box-shadow .2s,border-color .2s}}
+
+.fila-top,.fila-nav:not([hidden]){display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.fila-nav span{min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
+.fila-nav button{background:#006965;color:white;width:46px;height:46px;border:0;border-radius:50%;font-size:24px;cursor:pointer}
+.fila-nav button:hover{background:#074b47}
+#fila-ian{--cols:3;--esp:clamp(18px,2vw,32px);gap:var(--esp);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% + var(--esp))/var(--cols) - var(--esp));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:22px 0 34px;margin:6px 0 0;overscroll-behavior-x:contain}
+#fila-ian::-webkit-scrollbar{display:none}
+#fila-ian article{scroll-snap-align:start}
+@media(max-width:980px){#fila-ian{--cols:2}}
+@media(max-width:640px){#fila-ian{--cols:1}.fila-top{gap:20px}}
