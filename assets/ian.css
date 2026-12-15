@@ -31,21 +31,16 @@
 .memoria dd{color:#006965;font-weight:600;margin:0}
 .memoria .missao{max-width:65ch;margin:auto}
 
-.placar{margin-top:24px;padding:12px clamp(12px,1.5vw,22px) 18px;background:#073e40;color:#fff;border-radius:16px;width:100%;box-sizing:border-box;container-type:inline-size}
+.hero__text>.placar{margin-top:auto;position:relative;padding-top:44px;width:100%;container-type:inline-size}
 .placar [hidden]{display:none!important}
-.placar-top,.placar-nav,.placar-lista>div,.placar-trilha{display:flex;align-items:center}
-.placar-top{justify-content:space-between;gap:5px}
-.placar-top strong{font:600 12px/1.3 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#abe6d8}
-.placar button{background:none;border:0;color:white;min-width:40px;height:42px;border-radius:10px;font:500 14px Figtree,sans-serif;cursor:pointer;padding:0 5px}
-.placar button[aria-label]{font-size:21px}
-.placar button:hover,.placar button:focus-visible{background:#235759;outline:1px solid #abe6d8}
-.placar-lista>div{min-height:104px;gap:5cqw;text-align:left}
-.placar-lista b{font:600 clamp(32px,13cqw,68px)/1 "Zilla Slab",serif;color:#ffb855;letter-spacing:-.04em;min-width:36%}
-.placar-lista span{font:600 clamp(16px,4.7cqw,22px)/1.1 Figtree,sans-serif}
-.placar-lista small{display:block;font:400 14px/1.25 Figtree,sans-serif;margin-top:6px;color:#dbefea}
-.placar-trilha{gap:6px;margin-top:10px}
-.placar-trilha i{flex:1;height:3px;border-radius:4px;background:#467071}
-.placar-trilha .ativo{background:#ffb855}
-@container(max-width:345px){.placar-lista>div{min-height:138px;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}.placar-lista b{font-size:42px}.placar-top strong{font-size:11px}}
-@media(prefers-reduced-motion:no-preference){.placar-lista>div:not([hidden]){animation:virar .45s ease-out}}
-@keyframes virar{from{opacity:0;transform:perspective(450px) rotateX(-22deg) translateY(8px)}to{opacity:1;transform:none}}
+.hero .placar .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:var(--s-5) 0 0;border-top:1px solid var(--line);min-height:118px}
+.placar .facts>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:0 1cqw 0 0}
+.placar .facts>div+div{border-left:1px solid var(--line);padding-left:4cqw}
+.placar .facts dd{margin:0;font:400 min(var(--t-h2),9cqw)/1 var(--font-display);color:var(--accent);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.placar .facts dt{font-size:clamp(12px,3cqw,14px);line-height:1.25;color:var(--muted);overflow-wrap:anywhere}
+.placar-nav{display:flex;position:absolute;right:0;top:2px}
+.placar-nav button{height:40px;min-width:40px;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;border:none}
+.placar-nav button[aria-label]{font-size:20px}
+.placar-nav button:hover,.placar-nav button:focus-visible{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.placar .facts:not([hidden]) dd{animation:virar .45s ease-out}}
+@keyframes virar{from{opacity:0;transform:perspective(450px) rotateX(-25deg) translateY(6px)}to{opacity:1;transform:none}}
